@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0d12">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Athlete OS">
+<meta name="description" content="A private training, recovery and performance journal for athletes.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Athlete OS</title>
+<style>
+:root{color-scheme:dark;--bg:#090c11;--surface:#121821;--surface2:#18212c;--surface3:#202c39;--line:#273443;--muted:#93a2b4;--text:#f2f5f8;--lime:#c5f36b;--lime2:#a7d94f;--blue:#86b8ff;--violet:#b3a0ff;--amber:#f0c477;--red:#ff8e8e;--radius:18px;--shadow:0 14px 35px #0005}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% -10%,#27351f 0,transparent 30%),linear-gradient(180deg,#0b0f15,#080b10 70%);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",sans-serif;letter-spacing:.005em}button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1100px;margin:auto;padding-bottom:calc(90px + env(safe-area-inset-bottom))}.topbar{padding:calc(17px + env(safe-area-inset-top)) 18px 13px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid #26303d;background:#090d13ed;backdrop-filter:blur(18px);position:sticky;top:0;z-index:20}.brand-lockup{display:flex;align-items:center;gap:11px}.brandmark{width:37px;height:37px;border-radius:12px;background:var(--lime);color:#0b1007;display:grid;place-items:center;font-weight:950;font-size:17px;letter-spacing:-.08em;box-shadow:0 0 24px #c5f36b25}.brand{font-size:15px;font-weight:900;letter-spacing:.14em}.brand-sub{font-size:9px;color:#8c9aab;letter-spacing:.18em;margin-top:1px}.top-actions{display:flex;gap:8px}.icon-btn{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#151d27;color:#dce5ed;display:grid;place-items:center;font-size:16px}.nav{display:flex;gap:7px;padding:12px 14px;overflow-x:auto;scrollbar-width:none;position:sticky;top:68px;z-index:15;background:#0b0f15ee;backdrop-filter:blur(16px);border-bottom:1px solid #202b38}.nav::-webkit-scrollbar{display:none}.nav button{border:1px solid transparent;border-radius:999px;background:transparent;color:#9cabbc;padding:9px 14px;white-space:nowrap;font-size:12px;font-weight:750}.nav button.active{background:#29351d;border-color:#50612f;color:var(--lime)}main{padding:18px 14px 28px}.page{display:none;animation:appear .18s ease}.page.active{display:block}@keyframes appear{from{opacity:.5;transform:translateY(4px)}to{opacity:1;transform:none}}.eyebrow{font-size:10px;letter-spacing:.16em;color:var(--lime);font-weight:800;text-transform:uppercase}.page-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:5px 2px 16px}.page-head h1{font-size:27px;line-height:1.1;margin:5px 0 5px;letter-spacing:-.045em}.page-head p{margin:0;color:var(--muted);font-size:12px}.date-chip{font-size:11px;color:#cfdae6;background:#18212c;border:1px solid var(--line);padding:8px 10px;border-radius:11px;white-space:nowrap}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.three{grid-template-columns:repeat(2,minmax(0,1fr))}.card{background:linear-gradient(145deg,#17212c,#111821 85%);border:1px solid #283645;border-radius:var(--radius);padding:15px;margin:10px 0;box-shadow:var(--shadow)}.card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}.card h2{font-size:14px;margin:0;font-weight:800;letter-spacing:-.01em}.card p{color:var(--muted);font-size:12px;margin:5px 0 10px}.metric{min-height:108px;padding:14px;display:flex;flex-direction:column;justify-content:space-between}.metric .metric-top{display:flex;justify-content:space-between;align-items:center}.metric .symbol{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:#2a3822;color:var(--lime);font-size:14px}.number{font-size:27px;font-weight:850;letter-spacing:-.05em;margin-top:10px}.metric .number{font-size:27px;font-weight:850;letter-spacing:-.05em;margin-top:9px}.metric .unit{font-size:11px;color:var(--muted);font-weight:550;letter-spacing:0}.metric .caption{font-size:10px;color:#a7b4c2;margin-top:1px}.panel-note{background:#1b241a;border:1px solid #35432b;color:#b8c7a0;border-radius:14px;padding:12px 13px;font-size:11px;margin:12px 0}.action-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.action{border:1px solid #35442e;background:#1a2418;color:#d4f49d;border-radius:14px;padding:13px;text-align:left;display:flex;align-items:center;gap:10px;font-weight:750;font-size:12px}.action span:first-child{font-size:18px}.action small{display:block;color:#91a47b;font-size:10px;font-weight:500;margin-top:2px}.section-label{font-size:10px;letter-spacing:.14em;color:#8493a5;text-transform:uppercase;font-weight:800;margin:18px 2px 7px}.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}.field{min-width:0}.field.full{grid-column:1/-1}label{display:block;color:#b2bfcc;font-size:11px;font-weight:700;margin:11px 0 6px}input,select,textarea{width:100%;min-width:0;border:1px solid #344252;border-radius:12px;background:#0c1219;color:#f1f5f8;padding:12px 12px;min-height:45px;outline:none;appearance:none}textarea{min-height:78px;resize:vertical}input:focus,select:focus,textarea:focus{border-color:#9fc956;box-shadow:0 0 0 3px #c5f36b16}input::placeholder,textarea::placeholder{color:#657487}.help{font-size:10px;color:#8493a5;margin-top:5px}.btn{border:0;border-radius:12px;padding:12px 15px;font-size:12px;font-weight:850;min-height:44px}.btn.primary{background:var(--lime);color:#141a0b}.btn.secondary{background:#253240;border:1px solid #394b5e;color:#e8eff6}.btn.ghost{background:transparent;border:1px solid #354353;color:#b7c4d0}.btn.danger{background:#382125;border:1px solid #69343c;color:#ffaaaa}.btn:disabled{opacity:.4;cursor:not-allowed}.btn-row{display:flex;gap:8px;margin-top:13px}.btn-row .btn{flex:1}.tag-row{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}.tag{position:relative}.tag input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}.tag span{display:inline-flex;border:1px solid #344252;background:#111a23;color:#aebdcb;border-radius:999px;padding:8px 10px;font-size:10px;font-weight:700}.tag input:checked+span{background:#29351d;border-color:#657d3d;color:#d8f5a4}.list{display:flex;flex-direction:column}.entry{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid #263340}.entry:last-child{border-bottom:0}.entry-title{font-size:12px;font-weight:800}.entry-meta{font-size:10px;color:#8e9cad;margin-top:3px}.entry-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}.tiny-tag{background:#263322;color:#c6e992;border-radius:99px;padding:3px 7px;font-size:9px}.delete{border:1px solid #384552;background:#17212b;color:#92a2b3;border-radius:9px;padding:6px 9px;font-size:10px}.empty{color:#8392a3;text-align:center;padding:20px 8px;font-size:12px}.bar{height:7px;border-radius:99px;background:#273442;overflow:hidden;margin:9px 0 2px}.bar i{height:100%;display:block;background:linear-gradient(90deg,#8fc34d,#d1f77b);border-radius:99px}.summary-line{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #263340;font-size:11px}.summary-line:last-child{border:0}.summary-line span{color:#94a3b5}.summary-line b{font-weight:800}.set-row{display:grid;grid-template-columns:30px 1fr 1fr 30px;gap:7px;align-items:center;margin:8px 0}.set-number{font-size:10px;color:#8998a9;font-weight:800;text-align:center}.set-row input{min-height:40px;padding:9px;font-size:12px}.set-remove{height:38px;width:30px;border:1px solid #354353;border-radius:9px;background:#17212b;color:#aab7c4}.chart-box{height:210px;position:relative;margin-top:7px}.chart-box canvas{width:100%;height:100%;display:block}.chart-sub{font-size:10px;color:#8292a3}.chart-select{max-width:190px;padding:8px 9px;min-height:36px;font-size:11px}.install-card{border-color:#516439;background:linear-gradient(145deg,#232f1c,#151d16)}.install-card .eyebrow{color:var(--lime)}.install-card p{color:#b8c6a8}.install-step{display:flex;gap:10px;padding:8px 0;font-size:11px;color:#d4ddcb}.install-step b{display:grid;place-items:center;flex:0 0 22px;height:22px;border-radius:8px;background:#364528;color:var(--lime);font-size:10px}.toast{position:fixed;bottom:calc(85px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,15px);padding:10px 14px;border:1px solid #4b6035;background:#202d19;color:#e3f8c2;border-radius:12px;font-size:11px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;z-index:60;box-shadow:var(--shadow);white-space:nowrap}.toast.show{opacity:1;transform:translate(-50%,0)}.bottom-note{text-align:center;color:#647487;font-size:9px;margin:20px 0}.hidden{display:none!important}
+@media(min-width:720px){main{padding:24px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.metric{min-height:126px}.page-head h1{font-size:32px}.nav{justify-content:center}.card{padding:18px}}
+@media(max-width:380px){.brand{font-size:13px}.nav button{padding:8px 11px}.page-head h1{font-size:24px}.metric .number{font-size:24px}.date-chip{font-size:10px;padding:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+ <div class="brand-lockup"><div class="brandmark">A<span style="color:#304019">/</span>O</div><div><div class="brand">ATHLETE OS</div><div class="brand-sub">TRAIN · RECOVER · PERFORM</div></div></div>
+ <div class="top-actions"><button class="icon-btn" id="installHelp" aria-label="Install app" title="Install">＋</button><button class="icon-btn" id="goSettings" aria-label="Settings" title="Settings">⚙</button></div>
+</header>
+<nav class="nav" id="nav">
+ <button class="active" data-page="home">Overview</button><button data-page="nutrition">Fuel</button><button data-page="strength">Strength</button><button data-page="cardio">Cardio</button><button data-page="recovery">Recovery</button><button data-page="growth">Growth</button><button data-page="progress">Insights</button>
+</nav>
+<main>
+<section id="home" class="page active">
+ <div class="page-head"><div><div class="eyebrow">Your performance hub</div><h1>Overview</h1><p id="todayLong"></p></div><div class="date-chip" id="weekLabel">THIS WEEK</div></div>
+ <div class="grid three">
+  <div class="card metric"><div class="metric-top"><span class="kicker">Training entries</span><span class="symbol">↗</span></div><div class="number" id="metricSessions">0</div><div class="caption">Logged this week</div></div>
+  <div class="card metric"><div class="metric-top"><span class="kicker">Cardio time</span><span class="symbol">◷</span></div><div class="number" id="metricMinutes">0 <span class="unit">min</span></div><div class="caption">Cardio minutes this week</div></div>
+  <div class="card metric"><div class="metric-top"><span class="kicker">Latest VO₂ max</span><span class="symbol">⌁</span></div><div class="number" id="metricVo2">—</div><div class="caption">ml/kg/min · when recorded</div></div>
+  <div class="card metric"><div class="metric-top"><span class="kicker">Latest sleep</span><span class="symbol">☾</span></div><div class="number" id="metricSleep">—</div><div class="caption">Hours · most recent check-in</div></div>
+  <div class="card metric"><div class="metric-top"><span class="kicker">Latest height</span><span class="symbol">↕</span></div><div class="number" id="metricHeight">—</div><div class="caption">Inches · growth record</div></div>
+  <div class="card metric"><div class="metric-top"><span class="kicker">Strength entries</span><span class="symbol">＋</span></div><div class="number" id="metricStrength">0</div><div class="caption">Exercise sessions logged</div></div>
+ </div>
+ <div class="section-label">Quick log</div>
+ <div class="action-row">
+  <button class="action" data-goto="nutrition"><span>◉</span><span>Log a meal<small>Food & fueling notes</small></span></button>
+  <button class="action" data-goto="strength"><span>▤</span><span>Log strength<small>Sets, reps & load</small></span></button>
+  <button class="action" data-goto="cardio"><span>⌁</span><span>Log cardio<small>Sport & VO₂ max</small></span></button>
+  <button class="action" data-goto="recovery"><span>☾</span><span>Recovery check-in<small>Sleep & resting HR</small></span></button>
+ </div>
+ <div class="grid" style="margin-top:12px">
+  <div class="card"><div class="card-head"><h2>Today's fueling</h2><span class="eyebrow" id="todayMealsCount">0 meals</span></div><div id="todayMealSummary" class="empty">No meals logged today.</div></div>
+  <div class="card"><div class="card-head"><h2>Recent activity</h2><span class="eyebrow">LATEST</span></div><div id="recentActivity" class="empty">Your training logs will appear here.</div></div>
+ </div>
+ <div class="panel-note">A performance journal, not a scorecard. It tracks training, regular fueling, recovery and growth without calorie targets, “net calories,” or weight-loss scoring.</div>
+</section>
+
+<section id="nutrition" class="page">
+ <div class="page-head"><div><div class="eyebrow">Food & fueling</div><h1>Fuel journal</h1><p>Capture what you ate and how it supported your day.</p></div><div class="date-chip">PRIVATE LOG</div></div>
+ <div class="card">
+  <div class="card-head"><h2>Log a meal or snack</h2><span class="eyebrow">NEW ENTRY</span></div>
+  <div class="form-grid">
+   <div class="field"><label for="mealDate">Date</label><input id="mealDate" type="date"></div>
+   <div class="field"><label for="mealType">Meal</label><select id="mealType"><option>Breakfast</option><option>Lunch</option><option>Dinner</option><option>Snack</option><option>Before training</option><option>After training</option></select></div>
+   <div class="field full"><label for="mealName">What did you have?</label><input id="mealName" placeholder="e.g. Greek yogurt, granola and berries"></div>
+   <div class="field full"><label>What was included? <span class="help">Choose any that fit</span></label><div class="tag-row" id="mealTags">
+    <label class="tag"><input type="checkbox" value="Protein source"><span>Protein source</span></label>
+    <label class="tag"><input type="checkbox" value="Carb / fuel"><span>Carb / fuel</span></label>
+    <label class="tag"><input type="checkbox" value="Fruit or vegetables"><span>Fruit / vegetables</span></label>
+    <label class="tag"><input type="checkbox" value="Hydration"><span>Hydration</span></label>
+   </div></div>
+   <div class="field full"><label for="mealNote">Notes <span class="help">Optional — how it fit your day, appetite, timing, etc.</span></label><textarea id="mealNote" placeholder="Add a note if useful..."></textarea></div>
+  </div>
+  <button class="btn primary" id="saveMeal" style="width:100%;margin-top:14px">Save meal</button>
+ </div>
+ <div class="card"><div class="card-head"><h2>Food journal</h2><input class="chart-select" type="date" id="mealFilter" aria-label="Filter meals by date"></div><div id="mealList" class="list"><div class="empty">Nothing logged yet.</div></div></div>
+ <div class="panel-note">This journal is for noticing regular meals and fueling patterns—not counting calories or chasing macro numbers. For an individual nutrition or protein target, use guidance from a qualified sports dietitian or your healthcare professional.</div>
+</section>
+
+<section id="strength" class="page">
+ <div class="page-head"><div><div class="eyebrow">Resistance training</div><h1>Strength log</h1><p>Record each exercise with separate set weights and reps.</p></div><div class="date-chip">LIFT HISTORY</div></div>
+ <div class="card">
+  <div class="card-head"><h2>New exercise entry</h2><span class="eyebrow">SESSION BUILDER</span></div>
+  <div class="form-grid">
+   <div class="field"><label for="liftDate">Date</label><input id="liftDate" type="date"></div>
+   <div class="field"><label for="liftCategory">Category</label><select id="liftCategory"><option>Upper body</option><option>Lower body</option><option>Full body</option><option>Core</option><option>Power / plyometric</option><option>Other</option></select></div>
+   <div class="field full"><label for="exerciseName">Exercise</label><input id="exerciseName" list="exerciseOptions" placeholder="e.g. Bench press"><datalist id="exerciseOptions"><option>Bench press</option><option>Incline dumbbell press</option><option>Lat pulldown</option><option>One-arm cable row</option><option>Chest-supported row</option><option>Pull-up</option><option>Squat</option><option>Trap-bar deadlift</option><option>Romanian deadlift</option><option>Leg curl</option><option>Calf raise</option><option>Lateral raise</option><option>Triceps pushdown</option><option>Biceps curl</option><option>Box jump</option><option>Broad jump</option><option>Medicine-ball throw</option></datalist></div>
+  </div>
+  <div class="card-head" style="margin-top:17px"><h2>Sets</h2><button class="btn secondary" id="addSet" type="button">＋ Add set</button></div>
+  <div class="set-row" style="color:#8493a5;font-size:9px;font-weight:800;letter-spacing:.1em"><span>SET</span><span>LOAD (LB)</span><span>REPS</span><span></span></div>
+  <div id="setsContainer"></div>
+  <label for="liftNote">Notes <span class="help">Optional — technique, tempo, how it felt</span></label><textarea id="liftNote" placeholder="e.g. Smooth reps, controlled lowering..."></textarea>
+  <button class="btn primary" id="saveLift" style="width:100%;margin-top:14px">Save exercise</button>
+ </div>
+ <div class="card"><div class="card-head"><h2>Recent strength log</h2><span class="eyebrow" id="liftCount">0 ENTRIES</span></div><div id="liftList" class="list"><div class="empty">No strength entries yet.</div></div></div>
+</section>
+
+<section id="cardio" class="page">
+ <div class="page-head"><div><div class="eyebrow">Field & endurance</div><h1>Cardio log</h1><p>Track sport sessions and useful performance markers.</p></div><div class="date-chip">ENGINE ROOM</div></div>
+ <div class="card">
+  <div class="card-head"><h2>Log a session</h2><span class="eyebrow">NEW SESSION</span></div>
+  <div class="form-grid">
+   <div class="field"><label for="cardioDate">Date</label><input id="cardioDate" type="date"></div>
+   <div class="field"><label for="sport">Activity</label><select id="sport"><option>Soccer</option><option>Swimming</option><option>Running</option><option>Walking</option><option>Cycling</option><option>Goalkeeper training</option><option>Other</option></select></div>
+   <div class="field"><label for="duration">Duration (minutes)</label><input id="duration" type="number" min="1" step="1" placeholder="60"></div>
+   <div class="field"><label for="distance">Distance (miles, optional)</label><input id="distance" type="number" min="0" step="0.1" placeholder="2.5"></div>
+   <div class="field"><label for="avgHr">Average HR (bpm)</label><input id="avgHr" type="number" min="40" max="230" placeholder="Optional"></div>
+   <div class="field"><label for="maxHr">Peak HR (bpm)</label><input id="maxHr" type="number" min="40" max="250" placeholder="Optional"></div>
+   <div class="field"><label for="vo2">VO₂ max (ml/kg/min)</label><input id="vo2" type="number" min="1" max="100" step="0.1" placeholder="From Apple Health"></div>
+   <div class="field"><label for="exerciseMinutes">Watch exercise minutes</label><input id="exerciseMinutes" type="number" min="0" max="1440" placeholder="Optional"></div>
+   <div class="field full"><label for="cardioNote">Notes</label><textarea id="cardioNote" placeholder="Session focus, conditions, how it felt..."></textarea></div>
+  </div>
+  <button class="btn primary" id="saveCardio" style="width:100%;margin-top:14px">Save cardio session</button>
+ </div>
+ <div class="card"><div class="card-head"><h2>Cardio history</h2><span class="eyebrow" id="cardioCount">0 SESSIONS</span></div><div id="cardioList" class="list"><div class="empty">No cardio sessions logged yet.</div></div></div>
+ <div class="panel-note">Apple Watch activity is not converted into a food allowance or subtracted from meals. Enter exercise minutes, heart rate or VO₂ max from your Health/workout records when available.</div>
+</section>
+
+<section id="recovery" class="page">
+ <div class="page-head"><div><div class="eyebrow">Readiness & restoration</div><h1>Recovery</h1><p>Notice patterns in sleep and how you feel.</p></div><div class="date-chip">DAILY CHECK-IN</div></div>
+ <div class="card">
+  <div class="card-head"><h2>Daily check-in</h2><span class="eyebrow">RECOVERY NOTES</span></div>
+  <div class="form-grid">
+   <div class="field"><label for="recoveryDate">Date</label><input id="recoveryDate" type="date"></div>
+   <div class="field"><label for="sleep">Sleep (hours)</label><input id="sleep" type="number" min="0" max="24" step="0.25" placeholder="8.5"></div>
+   <div class="field"><label for="restingHr">Resting HR (bpm)</label><input id="restingHr" type="number" min="30" max="150" placeholder="Optional"></div>
+   <div class="field"><label for="energy">How did you feel?</label><select id="energy"><option>Ready</option><option>Pretty good</option><option>Okay</option><option>Tired</option><option>Need an easier day</option></select></div>
+   <div class="field full"><label for="recoveryNote">Notes</label><textarea id="recoveryNote" placeholder="Sleep quality, school stress, soreness, anything worth remembering..."></textarea></div>
+  </div>
+  <button class="btn primary" id="saveRecovery" style="width:100%;margin-top:14px">Save check-in</button>
+ </div>
+ <div class="card"><div class="card-head"><h2>Recovery history</h2><span class="eyebrow">RECENT</span></div><div id="recoveryList" class="list"><div class="empty">No check-ins yet.</div></div></div>
+</section>
+
+<section id="growth" class="page">
+ <div class="page-head"><div><div class="eyebrow">Long-term development</div><h1>Growth</h1><p>Keep a simple record of height over time.</p></div><div class="date-chip">GROWTH LOG</div></div>
+ <div class="card">
+  <div class="card-head"><h2>Record height</h2><span class="eyebrow">MEASUREMENT</span></div>
+  <div class="form-grid"><div class="field"><label for="heightDate">Date</label><input id="heightDate" type="date"></div><div class="field"><label for="height">Height (inches)</label><input id="height" type="number" min="24" max="96" step="0.1" placeholder="e.g. 65.5"></div></div>
+  <div class="help">For a useful growth record, measure consistently and only as often as makes sense. A clinician can help interpret growth over time.</div>
+  <button class="btn primary" id="saveHeight" style="width:100%;margin-top:14px">Save height record</button>
+ </div>
+ <div class="card"><div class="card-head"><h2>Height history</h2><span class="eyebrow" id="heightCount">0 RECORDS</span></div><div id="heightList" class="list"><div class="empty">No height records yet.</div></div></div>
+</section>
+
+<section id="progress" class="page">
+ <div class="page-head"><div><div class="eyebrow">Trends over time</div><h1>Insights</h1><p>Your own records, shown without rankings or target scores.</p></div><div class="date-chip">YOUR HISTORY</div></div>
+ <div class="card"><div class="card-head"><h2>Performance trend</h2><select id="chartMetric" class="chart-select"><option value="vo2">VO₂ max</option><option value="sleep">Sleep duration</option><option value="restingHr">Resting heart rate</option><option value="height">Height</option><option value="cardioMinutes">Cardio duration</option><option value="strengthLoad">Strength load</option></select><select id="strengthExerciseChoice" class="chart-select hidden" aria-label="Choose an exercise"></select></div><div class="chart-sub" id="chartCaption">VO₂ max · ml/kg/min</div><div class="chart-box"><canvas id="trendChart"></canvas></div></div>
+ <div class="grid">
+  <div class="card"><h2>Logged training</h2><div class="number" id="totalStrength">0</div><div class="caption">Strength exercise entries</div></div>
+  <div class="card"><h2>Logged cardio</h2><div class="number" id="totalCardio">0</div><div class="caption">Cardio sessions</div></div>
+ </div>
+ <div class="card"><h2>Recent records</h2><div id="insightRecords" class="list"><div class="empty">Records will appear here.</div></div></div>
+</section>
+
+<section id="settings" class="page">
+ <div class="page-head"><div><div class="eyebrow">Your data, your device</div><h1>Settings</h1><p>Backup, restore and install Athlete OS.</p></div><div class="date-chip">LOCAL & PRIVATE</div></div>
+ <div class="card install-card"><div class="eyebrow">Make it an iPhone app</div><h2 style="font-size:18px;margin-top:6px">Add Athlete OS to your Home Screen</h2><p>After the site is published at its secure web address, open it in Safari and add it as a web app.</p>
+  <div class="install-step"><b>1</b><span>Open the published Athlete OS link in <strong>Safari</strong> on your iPhone.</span></div>
+  <div class="install-step"><b>2</b><span>Tap <strong>Share</strong>, then choose <strong>Add to Home Screen</strong>.</span></div>
+  <div class="install-step"><b>3</b><span>Turn on <strong>Open as Web App</strong> if that option appears, then tap <strong>Add</strong>.</span></div>
+ </div>
+ <div class="card"><div class="card-head"><h2>Backup & restore</h2><span class="eyebrow">IMPORTANT</span></div><p>Records live in this browser on this device. Download a backup occasionally, especially before switching phones or browsers.</p><button class="btn primary" id="exportData" style="width:100%">↓ Download data backup</button><label for="importFile">Restore a previous backup</label><input id="importFile" type="file" accept="application/json"><button class="btn secondary" id="importData" style="width:100%;margin-top:10px">Restore backup</button></div>
+ <div class="card"><h2>Apple Health & Watch</h2><p>A browser app cannot directly read Apple Health or HealthKit. You can manually enter useful values from the Health app or workout details. Watch compatibility and VO₂ max estimates depend on device model and qualifying activity.</p></div>
+ <div class="card"><h2>Privacy & storage</h2><p>No account, ads, analytics, or cloud sync are included. Your records are saved in this browser's local storage. Clearing Safari website data can erase them, so keep backups.</p><button class="btn danger" id="clearData" style="width:100%;margin-top:9px">Clear all Athlete OS data</button></div>
+ <div class="bottom-note">ATHLETE OS · Built for training, recovery and steady progress.</div>
+</section>
+</main>
+</div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script>
+'use strict';
+const STORE='athlete-os-v2';
+const emptyDB=()=>({meals:[],strength:[],cardio:[],recovery:[],heights:[]});
+let db=loadDB();let deferredInstall=null;let toastTimer;
+function loadDB(){try{return {...emptyDB(),...JSON.parse(localStorage.getItem(STORE)||'{}')}}catch{return emptyDB()}}
+const $=id=>document.getElementById(id);
+function localDate(){const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dateLabel(s){if(!s)return '';const d=new Date(s+'T12:00:00');return d.toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
+function n(v){return Number(v)||0}
+function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(db));renderAll()}catch{showToast('Storage is full — export a backup and remove older data.')}}
+function showToast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}
+function setDates(){['mealDate','mealFilter','liftDate','cardioDate','recoveryDate','heightDate'].forEach(id=>$(id).value=localDate())}
+function go(page){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===page));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===page));if(page==='progress')drawTrend();window.scrollTo({top:0,behavior:'smooth'})}
+$('nav').addEventListener('click',e=>{const b=e.target.closest('[data-page]');if(b)go(b.dataset.page)});
+document.querySelectorAll('[data-goto]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.goto)));
+$('goSettings').onclick=()=>go('settings');$('installHelp').onclick=()=>{if(deferredInstall){deferredInstall.prompt();deferredInstall.userChoice.finally(()=>{deferredInstall=null})}else go('settings')};
+function weekStart(){let d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`}
+function dayCount(s){return Math.floor((new Date(localDate()+'T12:00:00')-new Date(s+'T12:00:00'))/86400000)}
+function thisWeek(items){return items.filter(x=>x.date>=weekStart()&&x.date<=localDate())}
+function createSetRow(i,load='',reps=''){const d=document.createElement('div');d.className='set-row';d.innerHTML=`<span class="set-number">${i}</span><input type="number" min="0" step="0.5" aria-label="Set ${i} load in pounds" placeholder="Load" value="${esc(load)}"><input type="number" min="1" step="1" aria-label="Set ${i} reps" placeholder="Reps" value="${esc(reps)}"><button class="set-remove" type="button" aria-label="Remove set">×</button>`;d.querySelector('button').onclick=()=>{if($('setsContainer').children.length>1){d.remove();renumberSets()}};return d}
+function renumberSets(){[...$('setsContainer').children].forEach((row,i)=>row.querySelector('.set-number').textContent=i+1)}
+function resetSets(){ $('setsContainer').innerHTML='';for(let i=1;i<=3;i++)$('setsContainer').append(createSetRow(i)) }
+$('addSet').onclick=()=>{$('setsContainer').append(createSetRow($('setsContainer').children.length+1));renumberSets()};
+function addMeal(){const name=$('mealName').value.trim();if(!name){showToast('Add the food or meal name first.');$('mealName').focus();return}const tags=[...$('mealTags').querySelectorAll('input:checked')].map(x=>x.value);db.meals.push({id:crypto.randomUUID(),date:$('mealDate').value||localDate(),type:$('mealType').value,name,tags,note:$('mealNote').value.trim()});$('mealName').value='';$('mealNote').value='';$('mealTags').querySelectorAll('input').forEach(x=>x.checked=false);persist();showToast('Meal saved.')}
+$('saveMeal').onclick=addMeal;
+function addLift(){const exercise=$('exerciseName').value.trim();if(!exercise){showToast('Enter an exercise name first.');$('exerciseName').focus();return}const sets=[...$('setsContainer').children].map((row)=>({load:n(row.children[1].value),reps:n(row.children[2].value)})).filter(x=>x.reps>0);if(!sets.length){showToast('Add at least one set with reps.');return}db.strength.push({id:crypto.randomUUID(),date:$('liftDate').value||localDate(),category:$('liftCategory').value,exercise,sets,note:$('liftNote').value.trim()});$('exerciseName').value='';$('liftNote').value='';resetSets();persist();showToast('Strength entry saved.')}
+$('saveLift').onclick=addLift;
+function addCardio(){const duration=n($('duration').value);if(!duration){showToast('Enter the session duration.');$('duration').focus();return}db.cardio.push({id:crypto.randomUUID(),date:$('cardioDate').value||localDate(),sport:$('sport').value,duration,distance:n($('distance').value)||null,avgHr:n($('avgHr').value)||null,maxHr:n($('maxHr').value)||null,vo2:n($('vo2').value)||null,exerciseMinutes:n($('exerciseMinutes').value)||null,note:$('cardioNote').value.trim()});['duration','distance','avgHr','maxHr','vo2','exerciseMinutes','cardioNote'].forEach(id=>$(id).value='');persist();showToast('Cardio session saved.')}
+$('saveCardio').onclick=addCardio;
+function addRecovery(){const date=$('recoveryDate').value||localDate();const sleep=$('sleep').value?Number($('sleep').value):null;if(sleep!==null&&(sleep<0||sleep>24)){showToast('Enter sleep between 0 and 24 hours.');return}db.recovery.push({id:crypto.randomUUID(),date,sleep,restingHr:n($('restingHr').value)||null,energy:$('energy').value,note:$('recoveryNote').value.trim()});['sleep','restingHr','recoveryNote'].forEach(id=>$(id).value='');persist();showToast('Recovery check-in saved.')}
+$('saveRecovery').onclick=addRecovery;
+function addHeight(){const value=n($('height').value);if(value<24||value>96){showToast('Enter a height between 24 and 96 inches.');$('height').focus();return}db.heights.push({id:crypto.randomUUID(),date:$('heightDate').value||localDate(),value});$('height').value='';persist();showToast('Height record saved.')}
+$('saveHeight').onclick=addHeight;
+function removeEntry(type,id){if(!confirm('Delete this record?'))return;db[type]=db[type].filter(x=>x.id!==id);persist();showToast('Record deleted.')}
+function deleteButton(type,id){return `<button class="delete" data-delete-type="${type}" data-delete-id="${esc(id)}">Delete</button>`}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-delete-id]');if(b)removeEntry(b.dataset.deleteType,b.dataset.deleteId)});
+function listItem(title,meta,tags='',type='',id='',note=''){return `<div class="entry"><div style="min-width:0;flex:1"><div class="entry-title">${title}</div><div class="entry-meta">${meta}</div>${tags?`<div class="entry-tags">${tags}</div>`:''}${note?`<div class="entry-meta" style="margin-top:6px">${note}</div>`:''}</div>${type?deleteButton(type,id):''}</div>`}
+function sortNewest(arr){return [...arr].sort((a,b)=>b.date.localeCompare(a.date))}
+function renderMeals(){const filter=$('mealFilter').value||localDate();const items=sortNewest(db.meals.filter(x=>x.date===filter));$('mealList').innerHTML=items.length?items.map(x=>listItem(esc(x.name),`${esc(x.type)} · ${dateLabel(x.date)}`,x.tags.map(t=>`<span class="tiny-tag">${esc(t)}</span>`).join(''),'meals',x.id,esc(x.note))).join(''):'<div class="empty">No meals recorded for this date.</div>';$('todayMealsCount').textContent=db.meals.filter(x=>x.date===localDate()).length+' meals';const today=db.meals.filter(x=>x.date===localDate());$('todayMealSummary').innerHTML=today.length?`<div class="summary-line"><span>Meals & snacks logged</span><b>${today.length}</b></div><div class="summary-line"><span>Protein-source tags</span><b>${today.filter(x=>x.tags.includes('Protein source')).length}</b></div><div class="summary-line"><span>Fruit / vegetable tags</span><b>${today.filter(x=>x.tags.includes('Fruit or vegetables')).length}</b></div>`:'<div class="empty">No meals logged today.</div>'}
+$('mealFilter').addEventListener('change',renderMeals);
+function renderStrength(){const items=sortNewest(db.strength);$('liftCount').textContent=items.length+' ENTRIES';$('liftList').innerHTML=items.length?items.map(x=>{const best=Math.max(...x.sets.map(s=>s.load));const sets=x.sets.map((s,i)=>`Set ${i+1}: ${s.load||'—'} lb × ${s.reps}`).join(' · ');return listItem(esc(x.exercise),`${esc(x.category)} · ${dateLabel(x.date)} · ${x.sets.length} sets · best logged load ${best||'—'} lb`,'','strength',x.id,`${esc(sets)}${x.note?' · '+esc(x.note):''}`)}).join(''):'<div class="empty">No strength entries yet. Your first workout starts here.</div>'}
+function renderCardio(){const items=sortNewest(db.cardio);$('cardioCount').textContent=items.length+' SESSIONS';$('cardioList').innerHTML=items.length?items.map(x=>{const facts=[`${x.duration} min`,x.distance?`${x.distance} mi`:null,x.avgHr?`avg HR ${x.avgHr}`:null,x.vo2?`VO₂ ${x.vo2}`:null,x.exerciseMinutes?`Watch ${x.exerciseMinutes} exercise min`:null].filter(Boolean).join(' · ');return listItem(esc(x.sport),`${dateLabel(x.date)} · ${facts}`,'','cardio',x.id,esc(x.note))}).join(''):'<div class="empty">No cardio sessions logged yet.</div>'}
+function renderRecovery(){const items=sortNewest(db.recovery);$('recoveryList').innerHTML=items.length?items.map(x=>listItem(x.energy,`${dateLabel(x.date)} · ${x.sleep!==null?x.sleep+' h sleep':'sleep not entered'}${x.restingHr?' · resting HR '+x.restingHr+' bpm':''}`,'','recovery',x.id,esc(x.note))).join(''):'<div class="empty">No recovery check-ins yet.</div>'}
+function renderHeight(){const items=sortNewest(db.heights);$('heightCount').textContent=items.length+' RECORDS';$('heightList').innerHTML=items.length?items.map(x=>listItem(`${x.value.toFixed(1)} in`,dateLabel(x.date),'','heights',x.id)).join(''):'<div class="empty">No height records yet.</div>'}
+function renderHome(){const w=thisWeek(db.cardio);$('todayLong').textContent=new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'});$('weekLabel').textContent='WEEK OF '+dateLabel(weekStart()).toUpperCase();$('metricSessions').textContent=w.length+thisWeek(db.strength).length;$('metricMinutes').innerHTML=w.reduce((a,x)=>a+x.duration,0)+' <span class="unit">min</span>';const vo2=sortNewest(db.cardio.filter(x=>x.vo2)).at(0);$('metricVo2').textContent=vo2?vo2.vo2.toFixed(1):'—';const rec=sortNewest(db.recovery.filter(x=>x.sleep!==null)).at(0);$('metricSleep').textContent=rec?rec.sleep.toFixed(1)+' <span class="unit">h</span>':'—';const h=sortNewest(db.heights).at(0);$('metricHeight').textContent=h?h.value.toFixed(1)+' <span class="unit">in</span>':'—';$('metricStrength').textContent=thisWeek(db.strength).length;const events=[...db.cardio.map(x=>({date:x.date,title:x.sport,meta:`Cardio · ${x.duration} min`})),...db.strength.map(x=>({date:x.date,title:x.exercise,meta:'Strength'}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,3);$('recentActivity').innerHTML=events.length?events.map(x=>`<div class="summary-line"><span><b style="color:#eaf0f6">${esc(x.title)}</b><br><small>${esc(x.meta)}</small></span><b>${dateLabel(x.date)}</b></div>`).join(''):'<div class="empty">Your training logs will appear here.</div>'}
+function renderInsights(){ $('totalStrength').textContent=db.strength.length;$('totalCardio').textContent=db.cardio.length;const events=[...db.meals.map(x=>({date:x.date,title:x.name,meta:'Fuel'})),...db.cardio.map(x=>({date:x.date,title:x.sport,meta:'Cardio'})),...db.strength.map(x=>({date:x.date,title:x.exercise,meta:'Strength'})),...db.recovery.map(x=>({date:x.date,title:'Recovery check-in',meta:x.energy}))].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8);$('insightRecords').innerHTML=events.length?events.map(x=>`<div class="summary-line"><span>${esc(x.title)} <small style="color:#8191a3">· ${esc(x.meta)}</small></span><b>${dateLabel(x.date)}</b></div>`).join(''):'<div class="empty">Your records will appear here.</div>'}
+function renderAll(){renderHome();renderMeals();renderStrength();renderCardio();renderRecovery();renderHeight();renderInsights();if($('progress').classList.contains('active'))drawTrend()}
+function updateStrengthChoice(){const el=$('strengthExerciseChoice');const names=[...new Set(db.strength.map(x=>x.exercise))].sort((a,b)=>a.localeCompare(b));const previous=el.value;el.innerHTML=names.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join('');if(previous&&names.includes(previous))el.value=previous;el.classList.toggle('hidden',$('chartMetric').value!=='strengthLoad'||!names.length)}
+const metricMap={vo2:{label:'VO₂ max · ml/kg/min',rows:()=>db.cardio.filter(x=>x.vo2).map(x=>({date:x.date,value:x.vo2}))},sleep:{label:'Sleep · hours',rows:()=>db.recovery.filter(x=>x.sleep!==null).map(x=>({date:x.date,value:x.sleep}))},restingHr:{label:'Resting heart rate · bpm',rows:()=>db.recovery.filter(x=>x.restingHr).map(x=>({date:x.date,value:x.restingHr}))},height:{label:'Height · inches',rows:()=>db.heights.map(x=>({date:x.date,value:x.value}))},cardioMinutes:{label:'Cardio duration · minutes',rows:()=>db.cardio.map(x=>({date:x.date,value:x.duration}))},strengthLoad:{label:'Best logged set · pounds',rows:()=>{const ex=$('strengthExerciseChoice').value||db.strength.at(-1)?.exercise;return db.strength.filter(x=>x.exercise===ex).map(x=>({date:x.date,value:Math.max(...x.sets.map(s=>s.load))})).filter(x=>x.value>0)}}};
+function drawTrend(){updateStrengthChoice();const cv=$('trendChart');if(!cv)return;const key=$('chartMetric').value,metric=metricMap[key];$('chartCaption').textContent=metric.label;const rows=metric.rows().sort((a,b)=>a.date.localeCompare(b.date)).slice(-18);const dpr=window.devicePixelRatio||1,w=Math.max(280,cv.clientWidth),h=Math.max(160,cv.clientHeight);cv.width=w*dpr;cv.height=h*dpr;const ctx=cv.getContext('2d');ctx.scale(dpr,dpr);ctx.clearRect(0,0,w,h);const pad={l:40,r:12,t:15,b:28},cw=w-pad.l-pad.r,ch=h-pad.t-pad.b;ctx.font='10px -apple-system, sans-serif';ctx.strokeStyle='#293746';ctx.fillStyle='#8191a3';if(!rows.length){ctx.fillText('Add a few records to reveal your trend.',12,h/2);return}let vals=rows.map(x=>x.value),min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=1;max+=1}const range=max-min,low=min-range*.16,high=max+range*.16;for(let i=0;i<4;i++){const y=pad.t+ch*i/3;ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(w-pad.r,y);ctx.stroke();ctx.fillText((high-(high-low)*i/3).toFixed(1),4,y+3)}const pts=rows.map((r,i)=>({x:pad.l+(rows.length===1?cw/2:cw*i/(rows.length-1)),y:pad.t+ch-(r.value-low)/(high-low)*ch}));ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#c5f36b';ctx.lineWidth=2.7;ctx.lineJoin='round';ctx.lineCap='round';ctx.stroke();pts.forEach((p,i)=>{ctx.beginPath();ctx.arc(p.x,p.y,3.5,0,Math.PI*2);ctx.fillStyle='#c5f36b';ctx.fill();if(i===0||i===pts.length-1||pts.length<=5){ctx.fillStyle='#8d9bad';ctx.fillText(rows[i].date.slice(5),Math.max(pad.l-8,Math.min(w-pad.r-32,p.x-16)),h-7)}})}
+$('chartMetric').onchange=drawTrend;$('strengthExerciseChoice').onchange=drawTrend;window.addEventListener('resize',()=>{if($('progress').classList.contains('active'))drawTrend()});
+$('exportData').onclick=()=>{const blob=new Blob([JSON.stringify({version:2,exportedAt:new Date().toISOString(),data:db},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`athlete-os-backup-${localDate()}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('Backup downloaded.')};
+$('importData').onclick=()=>{const f=$('importFile').files[0];if(!f){showToast('Choose a backup JSON file first.');return}const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.meals)||!Array.isArray(incoming.strength)||!Array.isArray(incoming.cardio))throw new Error('Invalid backup');db={...emptyDB(),...incoming};persist();showToast('Backup restored.')}catch{showToast('That backup file could not be read.')}};reader.readAsText(f)};
+$('clearData').onclick=()=>{if(confirm('Clear every Athlete OS record saved in this browser? Download a backup first if you may need these records.')){db=emptyDB();persist();showToast('Local records cleared.')}};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstall=e});
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+setDates();resetSets();$('mealFilter').addEventListener('change',renderMeals);renderAll();
+</script>
+</body>
+</html>
